@@ -1,0 +1,4 @@
+*.o
+*.swp
+*.h.swp
+*.c.swp
