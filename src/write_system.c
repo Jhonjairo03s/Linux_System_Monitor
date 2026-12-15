@@ -5,6 +5,9 @@ void	write_system(t_system system)
 {
 	const char	*buf;
 
+	buf = "\n===== System Information =====\n";
+	write(STDOUT_FILENO, buf, ft_strlen(buf));
+
 	buf = "Hostname: ";
 	write(STDOUT_FILENO, buf, ft_strlen(buf));
 	if (system.err == 1)
@@ -61,4 +64,34 @@ void	write_system(t_system system)
 	}
 	ft_putnbr(system.cpus);
 	write(STDOUT_FILENO, "\n", 1);
+
+	buf = "Uptime: ";
+	write(STDOUT_FILENO, buf, ft_strlen(buf));
+	if (system.err == 1)
+	{
+		buf = "No information\n";
+		write(STDERR_FILENO, buf, ft_strlen(buf));
+		return ;
+	}
+	ft_putnbr(system.time_uptime->hour);
+	write(STDOUT_FILENO, "h ", 2);
+	ft_putnbr(system.time_uptime->minute);
+	write(STDOUT_FILENO, "m ", 2);
+	ft_putnbr(system.time_uptime->second);
+	write(STDOUT_FILENO, "s", 1);
+	write(STDOUT_FILENO, "\n", 1);
+
+	buf = "Load Average: ";
+	write(STDOUT_FILENO, buf, ft_strlen(buf));
+	if (system.err == 1)
+	{
+		buf = "No information\n";
+		write(STDERR_FILENO, buf, ft_strlen(buf));
+		return ;
+	}
+	buf = system.load_average;
+	write(STDOUT_FILENO, buf, ft_strlen(buf));
+
+	buf = "\n=============================\n";
+	write(STDOUT_FILENO, buf, ft_strlen(buf));
 }
