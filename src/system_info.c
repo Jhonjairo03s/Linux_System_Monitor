@@ -182,6 +182,58 @@ static int	logical_cpus(const char *pathname)
 	return (count);
 }
 
+static t_uptime	*uptime(const char *pathname)
+{
+	char		buffer[BUFFER_SIZE];
+	t_uptime	*t;
+	char		*uptime;
+	char		*cursor;
+	long long	total;
+	ssize_t		n;
+	int			fd;
+
+	if ((fd = open(pathname, O_RDONLY)) < 0)
+	{
+		ft_perror("Error open uptime");
+		return (NULL);
+	}
+	n = read(fd, buffer, BUFFER_SIZE - 1);
+	if (n < 0)
+	{
+		ft_perror("Error read uptime");
+		close(fd);
+		return (NULL);
+	}
+	buffer[n] = '\0';
+	uptime = ft_strdup(buffer);
+	if (uptime == NULL)
+	{
+		close(fd);
+		return (NULL);
+	}
+
+	cursor = uptime;
+	while (*cursor != 32 && *cursor != '\0')
+		cursor++;
+	*cursor = '\0';
+
+	total = (long long)(atof(uptime) + 0.5);
+	free(uptime);
+	t = malloc(sizeof(t_uptime));
+	if (t == NULL)
+	{
+		close(fd);
+		return (NULL);
+	}
+	init_uptime(t);
+	t->hour = (int)(total / 3600);
+	t->minute = (int)((total % 3600) / 60);
+	t->second = (int)(total % 60);
+
+	close(fd);
+	return (t);
+}
+
 t_system	system_information(void)
 {
 	t_system	system;
@@ -222,6 +274,14 @@ t_system	system_information(void)
 	path = "/proc/cpuinfo";
 	system.cpus = logical_cpus(path);
 	if (system.cpus == -1)
+	{
+		system.err = 1;
+		return (system);
+	}
+
+	path = "/proc/uptime";
+	system.time_uptime = uptime(path);
+	if (system.time_uptime == NULL)
 	{
 		system.err = 1;
 		return (system);

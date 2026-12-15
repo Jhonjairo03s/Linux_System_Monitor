@@ -10,4 +10,8 @@ void	free_system(t_system *system)
 	system->kernel = NULL;
 	free(system->architecture);
 	system->architecture = NULL;
+	//free(system->uptime);
+	//system->uptime = NULL;
+	free(system->time_uptime);
+	system->time_uptime = NULL;
 }
