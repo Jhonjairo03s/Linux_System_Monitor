@@ -24,7 +24,10 @@ static char	*hostname(const char *pathname)
 	// Copia buffer (stack) al heap para que sobreviva al retorno
 	hostname = ft_strdup(buffer);
 	if (hostname == NULL)
+	{
+		close(fd);
 		return (NULL);
+	}
 	close(fd);
 	return (hostname);
 }
@@ -53,7 +56,10 @@ static char	*operating_system(const char *pathname)
 	buffer[n] = '\0';
 	result = ft_strstr(buffer, "PRETTY_NAME=");
 	if (result == NULL)
+	{
+		close(fd);
 		return (NULL);
+	}
 	// 34 = comilla doble
 	while (*result != '\0' && *result != 34 && *result != '\n')
 		result++;
@@ -92,7 +98,10 @@ static char	*kernel(const char *pathname)
 	buffer[n] = '\0';
 	kernel = ft_strdup(buffer);
 	if (kernel == NULL)
+	{
+		close(fd);
 		return (NULL);
+	}
 	close(fd);
 	return (kernel);
 }
