@@ -158,11 +158,11 @@ static int	logical_cpus(const char *pathname)
 		total = total + n;
 		info_cpu[total] = '\0';
 	}
-	close(fd);
 	if (n < 0)
 	{
 		ft_perror("Error read cpus");
 		free(info_cpu);
+		close(fd);
 		return (-1);
 	}
 	count = 0;
