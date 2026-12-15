@@ -179,6 +179,7 @@ static int	logical_cpus(const char *pathname)
 	}
 	// Bloque completo de realloc
 	free(info_cpu);
+	close(fd);
 	return (count);
 }
 
@@ -234,6 +235,47 @@ static t_uptime	*uptime(const char *pathname)
 	return (t);
 }
 
+static char	*average(const char *pathname)
+{
+	char	buffer[BUFFER_SIZE];
+	char	*average;
+	char	*cursor;
+	ssize_t	n;
+	int		fd;
+
+	if ((fd = open(pathname, O_RDONLY)) < 0)
+	{
+		ft_perror("Error open load average");
+		return (NULL);
+	}
+	n = read(fd, buffer, BUFFER_SIZE - 1);
+	if (n < 0)
+	{
+		ft_perror("Error read load average");
+		close(fd);
+		return (NULL);
+	}
+	buffer[n] = '\0';
+	average = ft_strdup(buffer);
+	if (average == NULL)
+	{
+		close(fd);
+		return (NULL);
+	}
+	cursor = average;
+	while (*cursor != 47 && *cursor != '\0')
+	{
+		if (*cursor == 47)
+			break ;
+		cursor++;
+	}
+	if (cursor - average >= 2)
+		cursor = cursor - 2;
+	*cursor = '\0';
+	close(fd);
+	return (average);
+}
+
 t_system	system_information(void)
 {
 	t_system	system;
@@ -282,6 +324,14 @@ t_system	system_information(void)
 	path = "/proc/uptime";
 	system.time_uptime = uptime(path);
 	if (system.time_uptime == NULL)
+	{
+		system.err = 1;
+		return (system);
+	}
+
+	path = "/proc/loadavg";
+	system.load_average = average(path);
+	if (system.load_average == NULL)
 	{
 		system.err = 1;
 		return (system);

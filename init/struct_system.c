@@ -8,6 +8,7 @@ void	init_system(t_system *system)
 	system->architecture = NULL;
 	system->cpus = 0;
 	//system->uptime = NULL;
+	system->load_average = NULL;
 	system->err = 0;
 }
 

@@ -14,4 +14,6 @@ void	free_system(t_system *system)
 	//system->uptime = NULL;
 	free(system->time_uptime);
 	system->time_uptime = NULL;
+	free(system->load_average);
+	system->load_average = NULL;
 }

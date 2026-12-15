@@ -26,6 +26,7 @@ typedef	struct s_system
 	int			cpus;
 	//char		*uptime;
 	t_uptime	*time_uptime;
+	char		*load_average;
 	int			err;
 }	t_system;
 
